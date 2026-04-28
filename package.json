@@ -1,0 +1,15 @@
+{
+  "name": "sentinel-grid",
+  "version": "1.0.0",
+  "description": "AI-Driven Smart City Threat Detection & Response",
+  "scripts": {
+    "start": "concurrently \"npm run serve\" \"npm run guard\" \"npm run dashboard\" \"npm run detect\"",
+    "serve": "cd simulation-engine && python -m uvicorn main:app --reload --port 8000",
+    "guard": "cd guardian-service && node index.js",
+    "detect": "node -e \"setTimeout(() => require('child_process').execSync('cd anomaly-detector && python detector.py', {stdio: 'inherit'}), 3000)\"",
+    "dashboard": "cd security-dashboard && node ./node_modules/vite/bin/vite.js"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
